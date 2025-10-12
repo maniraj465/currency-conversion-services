@@ -42,15 +42,15 @@ public class CurrencyExchangeController {
     }
 
     @GetMapping("currency-exchange/from/{fromCurrency}/to/{toCurrency}")
-    public CurrencyExchange retrieveAllExchangeValue(@PathVariable String fromCurrency, @PathVariable String toCurrency) {
-        logger.info("CurrencyExchangeController:::retrieveAllExchangeValue:::Begin");
+    public CurrencyExchange retrieveExchangeValue(@PathVariable String fromCurrency, @PathVariable String toCurrency) {
+        logger.info("CurrencyExchangeController:::retrieveExchangeValue:::Begin");
 
         String port = environment.getProperty("server.port");
         CurrencyExchange currencyExchange = currencyExchangeService.getByFromCurrencyAndToCurrency(fromCurrency, toCurrency);
 
         System.out.println("server.port - " + port);
 
-        logger.info("CurrencyExchangeController:::retrieveAllExchangeValue:::End");
+        logger.info("CurrencyExchangeController:::retrieveExchangeValue:::End");
         return currencyExchange;
     }
 
